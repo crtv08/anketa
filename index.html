@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Анкета: Использование заимствованных слов</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        .container {
+            max-width: 800px;
+            width: 100%;
+            background: #ffffff;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 40px;
+            margin: 20px 0;
+        }
+
+        h1 {
+            text-align: center;
+            color: #2d3748;
+            font-size: 28px;
+            margin-bottom: 10px;
+            line-height: 1.3;
+        }
+
+        .goal {
+            text-align: center;
+            color: #718096;
+            font-size: 14px;
+            font-style: italic;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        .section {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: #f7fafc;
+            border-radius: 12px;
+            border-left: 4px solid #667eea;
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #2d3748;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .section-title .number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 28px;
+            height: 28px;
+            background: #667eea;
+            color: #fff;
+            border-radius: 50%;
+            font-size: 14px;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .question { margin-bottom: 18px; }
+
+        .question-label {
+            display: block;
+            font-weight: 600;
+            color: #2d3748;
+            margin-bottom: 10px;
+            font-size: 15px;
+        }
+
+        .radio-group { display: flex; flex-direction: column; gap: 8px; }
+
+        .radio-option {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 12px;
+            border-radius: 8px;
+            transition: background 0.2s;
+            cursor: pointer;
+        }
+
+        .radio-option:hover { background: #edf2f7; }
+
+        .radio-option input[type="radio"] {
+            width: 18px;
+            height: 18px;
+            accent-color: #667eea;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .radio-option label {
+            font-size: 15px;
+            color: #4a5568;
+            cursor: pointer;
+            flex: 1;
+        }
+
+        .checkbox-group { display: flex; flex-direction: column; gap: 8px; }
+
+        .checkbox-option {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 12px;
+            border-radius: 8px;
+            transition: background 0.2s;
+            cursor: pointer;
+        }
+
+        .checkbox-option:hover { background: #edf2f7; }
+
+        .checkbox-option input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: #667eea;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .checkbox-option label {
+            font-size: 15px;
+            color: #4a5568;
+            cursor: pointer;
+            flex: 1;
+        }
+
+        select {
+            width: 100%;
+            padding: 10px 14px;
+            font-size: 15px;
+            color: #2d3748;
+            background: #ffffff;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: border-color 0.2s, box-shadow 0.2s;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23667eea' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 14px center;
+            padding-right: 36px;
+        }
+
+        select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.2);
+        }
+
+        input[type="text"],
+        input[type="number"],
+        textarea {
+            width: 100%;
+            padding: 10px 14px;
+            font-size: 15px;
+            color: #2d3748;
+            background: #ffffff;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            transition: border-color 0.2s, box-shadow 0.2s;
+            font-family: inherit;
+        }
+
+        input[type="text"]:focus,
+        input[type="number"]:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.2);
+        }
+
+        textarea { min-height: 80px; resize: vertical; }
+
+        .examples-list { display: flex; flex-direction: column; gap: 8px; }
+
+        .example-item { display: flex; align-items: center; gap: 10px; }
+
+        .example-item .example-number {
+            width: 28px;
+            height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #e2e8f0;
+            border-radius: 50%;
+            font-size: 13px;
+            font-weight: 700;
+            color: #4a5568;
+            flex-shrink: 0;
+        }
+
+        .example-item input { flex: 1; }
+
+        .words-meaning { display: flex; flex-direction: column; gap: 10px; }
+
+        .word-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .word-row .word {
+            min-width: 140px;
+            font-weight: 600;
+            color: #2d3748;
+            font-size: 15px;
+        }
+
+        .word-row input { flex: 1; min-width: 150px; }
+
+        .other-input { margin-top: 8px; margin-left: 28px; }
+
+        .btn-submit {
+            display: block;
+            width: 100%;
+            padding: 16px;
+            font-size: 18px;
+            font-weight: 700;
+            color: #ffffff;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            margin-top: 10px;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-submit:active { transform: translateY(0); }
+
+        .btn-submit:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 2px solid #e2e8f0;
+            color: #718096;
+            font-size: 14px;
+        }
+
+        .required-note {
+            text-align: right;
+            font-size: 12px;
+            color: #a0aec0;
+            margin-bottom: 15px;
+        }
+
+        .required-note span { color: #e53e3e; }
+
+        .status-message {
+            display: none;
+            padding: 14px;
+            border-radius: 10px;
+            margin-bottom: 16px;
+            font-size: 15px;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .status-message.success {
+            display: block;
+            background: #c6f6d5;
+            color: #22543d;
+            border: 2px solid #38a169;
+        }
+
+        .status-message.error {
+            display: block;
+            background: #fed7d7;
+            color: #742a2a;
+            border: 2px solid #e53e3e;
+        }
+
+        @media (max-width: 600px) {
+            .container { padding: 20px; }
+            h1 { font-size: 22px; }
+            .section { padding: 15px; }
+            .word-row { flex-direction: column; align-items: flex-start; }
+            .word-row input { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Анкета «Использование заимствованных слов в речи современных школьников»</h1>
+        <p class="goal">Цель анкетирования: изучение особенностей употребления заимствованных слов в речи учащихся.</p>
+
+        <p class="required-note"><span>*</span> — обязательные поля</p>
+
+        <div id="statusMessage" class="status-message"></div>
+
+        <form id="surveyForm" action="https://formsubmit.co/method93@internet.ru" method="POST">
+
+            <!-- Скрытые настройки FormSubmit -->
+            <input type="hidden" name="_subject" value="Новая анкета: Заимствованные слова">
+            <input type="hidden" name="_captcha" value="false">
+            <input type="hidden" name="_template" value="table">
+            <input type="hidden" name="_next" value="">
+
+            <!-- Раздел 1. Общая информация -->
+            <div class="section">
+                <div class="section-title"><span class="number">1</span> Общая информация</div>
+
+                <div class="question">
+                    <label class="question-label">Ваш пол <span style="color:#e53e3e">*</span></label>
+                    <div class="radio-group">
+                        <div class="radio-option">
+                            <input type="radio" id="male" name="Пол" value="Мужской" required>
+                            <label for="male">Мужской</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="female" name="Пол" value="Женский" required>
+                            <label for="female">Женский</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <label class="question-label" for="age">Ваш возраст <span style="color:#e53e3e">*</span></label>
+                    <input type="number" id="age" name="Возраст" min="6" max="100" placeholder="Введите ваш возраст" required>
+                </div>
+
+                <div class="question">
+                    <label class="question-label" for="grade">Класс <span style="color:#e53e3e">*</span></label>
+                    <input type="text" id="grade" name="Класс" placeholder="Например: 9А" required>
+                </div>
+            </div>
+
+            <!-- Раздел 2. Отношение к заимствованным словам -->
+            <div class="section">
+                <div class="section-title"><span class="number">2</span> Отношение к заимствованным словам</div>
+
+                <div class="question">
+                    <label class="question-label" for="knowTerm">Знаете ли вы, что такое заимствованные слова? <span style="color:#e53e3e">*</span></label>
+                    <select id="knowTerm" name="Знает определение" required>
+                        <option value="" disabled selected>— Выберите вариант ответа —</option>
+                        <option value="Да">Да</option>
+                        <option value="Нет">Нет</option>
+                        <option value="Затрудняюсь ответить">Затрудняюсь ответить</option>
+                    </select>
+                </div>
+
+                <div class="question">
+                    <label class="question-label" for="frequency">Как часто вы используете заимствованные слова в своей речи? <span style="color:#e53e3e">*</span></label>
+                    <select id="frequency" name="Частота использования" required>
+                        <option value="" disabled selected>— Выберите вариант ответа —</option>
+                        <option value="Постоянно">Постоянно</option>
+                        <option value="Часто">Часто</option>
+                        <option value="Иногда">Иногда</option>
+                        <option value="Редко">Редко</option>
+                        <option value="Никогда">Никогда</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Раздел 3. Практическое использование -->
+            <div class="section">
+                <div class="section-title"><span class="number">3</span> Практическое использование</div>
+
+                <div class="question">
+                    <label class="question-label">Приведите 5 примеров заимствованных слов, которые вы используете чаще всего <span style="color:#e53e3e">*</span></label>
+                    <div class="examples-list">
+                        <div class="example-item">
+                            <span class="example-number">1</span>
+                            <input type="text" name="Пример 1" placeholder="Пример 1" required>
+                        </div>
+                        <div class="example-item">
+                            <span class="example-number">2</span>
+                            <input type="text" name="Пример 2" placeholder="Пример 2" required>
+                        </div>
+                        <div class="example-item">
+                            <span class="example-number">3</span>
+                            <input type="text" name="Пример 3" placeholder="Пример 3" required>
+                        </div>
+                        <div class="example-item">
+                            <span class="example-number">4</span>
+                            <input type="text" name="Пример 4" placeholder="Пример 4" required>
+                        </div>
+                        <div class="example-item">
+                            <span class="example-number">5</span>
+                            <input type="text" name="Пример 5" placeholder="Пример 5" required>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <label class="question-label">В каких сферах вы чаще всего используете заимствованные слова? (можно выбрать несколько вариантов) <span style="color:#e53e3e">*</span></label>
+                    <div class="checkbox-group">
+                        <div class="checkbox-option">
+                            <input type="checkbox" id="sphereFriends" name="Сферы" value="Общение с друзьями">
+                            <label for="sphereFriends">Общение с друзьями</label>
+                        </div>
+                        <div class="checkbox-option">
+                            <input type="checkbox" id="sphereSocial" name="Сферы" value="Социальные сети">
+                            <label for="sphereSocial">Социальные сети</label>
+                        </div>
+                        <div class="checkbox-option">
+                            <input type="checkbox" id="sphereSchool" name="Сферы" value="Школьные предметы">
+                            <label for="sphereSchool">Школьные предметы</label>
+                        </div>
+                        <div class="checkbox-option">
+                            <input type="checkbox" id="sphereGames" name="Сферы" value="Компьютерные игры">
+                            <label for="sphereGames">Компьютерные игры</label>
+                        </div>
+                        <div class="checkbox-option">
+                            <input type="checkbox" id="sphereOther" name="Сферы" value="Другое">
+                            <label for="sphereOther">Другое (укажите)</label>
+                        </div>
+                    </div>
+                    <div class="other-input">
+                        <input type="text" name="Сфера (другое)" placeholder="Укажите свой вариант">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Раздел 4. Понимание значений -->
+            <div class="section">
+                <div class="section-title"><span class="number">4</span> Понимание значений</div>
+
+                <div class="question">
+                    <label class="question-label" for="understanding">Насколько хорошо вы понимаете значения используемых вами заимствованных слов? <span style="color:#e53e3e">*</span></label>
+                    <select id="understanding" name="Понимание значений" required>
+                        <option value="" disabled selected>— Выберите вариант ответа —</option>
+                        <option value="Отлично понимаю">Отлично понимаю</option>
+                        <option value="В основном понимаю">В основном понимаю</option>
+                        <option value="Иногда не понимаю">Иногда не понимаю</option>
+                        <option value="Часто не понимаю">Часто не понимаю</option>
+                    </select>
+                </div>
+
+                <div class="question">
+                    <label class="question-label">Определите значения следующих слов <span style="color:#e53e3e">*</span></label>
+                    <div class="words-meaning">
+                        <div class="word-row">
+                            <span class="word">Селфи</span>
+                            <input type="text" name="Селфи" placeholder="Ваше определение" required>
+                        </div>
+                        <div class="word-row">
+                            <span class="word">Флешмоб</span>
+                            <input type="text" name="Флешмоб" placeholder="Ваше определение" required>
+                        </div>
+                        <div class="word-row">
+                            <span class="word">Хайп</span>
+                            <input type="text" name="Хайп" placeholder="Ваше определение" required>
+                        </div>
+                        <div class="word-row">
+                            <span class="word">Челлендж</span>
+                            <input type="text" name="Челлендж" placeholder="Ваше определение" required>
+                        </div>
+                        <div class="word-row">
+                            <span class="word">Рофл</span>
+                            <input type="text" name="Рофл" placeholder="Ваше определение" required>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Раздел 5. Отношение и мнение -->
+            <div class="section">
+                <div class="section-title"><span class="number">5</span> Отношение и мнение</div>
+
+                <div class="question">
+                    <label class="question-label" for="whyUse">Как вы считаете, зачем люди используют заимствованные слова? <span style="color:#e53e3e">*</span></label>
+                    <select id="whyUse" name="Причина использования" required>
+                        <option value="" disabled selected>— Выберите вариант ответа —</option>
+                        <option value="Это модно">Это модно</option>
+                        <option value="Так проще выражать мысли">Так проще выражать мысли</option>
+                        <option value="Нет подходящих русских слов">Нет подходящих русских слов</option>
+                        <option value="Так говорят все">Так говорят все</option>
+                        <option value="Другое">Другое</option>
+                    </select>
+                </div>
+                <div class="other-input" style="margin-left: 0;">
+                    <input type="text" name="Причина (другое)" placeholder="Если выбрали «Другое», укажите свой вариант">
+                </div>
+
+                <div class="question" style="margin-top: 18px;">
+                    <label class="question-label" for="influence">Считаете ли вы, что заимствованные слова: <span style="color:#e53e3e">*</span></label>
+                    <select id="influence" name="Влияние на язык" required>
+                        <option value="" disabled selected>— Выберите вариант ответа —</option>
+                        <option value="Обогащают русский язык">Обогащают русский язык</option>
+                        <option value="Засоряют русский язык">Засоряют русский язык</option>
+                        <option value="Не влияют на язык">Не влияют на язык</option>
+                    </select>
+                </div>
+
+                <div class="question">
+                    <label class="question-label" for="replace">Готовы ли вы заменять заимствованные слова на русские аналоги? <span style="color:#e53e3e">*</span></label>
+                    <select id="replace" name="Готовность заменять" required>
+                        <option value="" disabled selected>— Выберите вариант ответа —</option>
+                        <option value="Да, всегда">Да, всегда</option>
+                        <option value="Да, иногда">Да, иногда</option>
+                        <option value="Нет">Нет</option>
+                        <option value="Затрудняюсь ответить">Затрудняюсь ответить</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Раздел 6. Заключительные вопросы -->
+            <div class="section">
+                <div class="section-title"><span class="number">6</span> Заключительные вопросы</div>
+
+                <div class="question">
+                    <label class="question-label" for="whatToDo">Что, по вашему мнению, нужно сделать для правильного использования заимствованных слов?</label>
+                    <textarea id="whatToDo" name="Что нужно сделать" placeholder="Ваш ответ..."></textarea>
+                </div>
+
+                <div class="question">
+                    <label class="question-label" for="suggestions">Ваши предложения по улучшению ситуации с использованием заимствований:</label>
+                    <textarea id="suggestions" name="Предложения" placeholder="Ваш ответ..."></textarea>
+                </div>
+            </div>
+
+            <button type="submit" class="btn-submit" id="submitBtn">Отправить анкету</button>
+        </form>
+
+        <div class="footer">Благодарим за участие в анкетировании!</div>
+    </div>
+
+    <script>
+        const form = document.getElementById('surveyForm');
+        const statusMessage = document.getElementById('statusMessage');
+        const submitBtn = document.getElementById('submitBtn');
+
+        form.addEventListener('submit', async function(event) {
+            event.preventDefault();
+
+            // Проверка чекбоксов "Сферы"
+            const spheres = form.querySelectorAll('input[name="Сферы"]:checked');
+            if (spheres.length === 0) {
+                showStatus('Пожалуйста, выберите хотя бы одну сферу использования заимствованных слов.', 'error');
+                return;
+            }
+
+            showStatus('Отправка анкеты...', 'success');
+            submitBtn.disabled = true;
+
+            try {
+                const formData = new FormData(form);
+                const response = await fetch(form.action, {
+                    method: 'POST',
+                    body: formData,
+                    headers: { 'Accept': 'application/json' }
+                });
+
+                if (response.ok) {
+                    showStatus('✅ Спасибо! Ваша анкета успешно отправлена.', 'success');
+                    form.reset();
+                } else {
+                    showStatus('❌ Ошибка при отправке. Попробуйте ещё раз.', 'error');
+                }
+            } catch (error) {
+                showStatus('❌ Не удалось отправить анкету. Проверьте подключение к интернету.', 'error');
+            } finally {
+                submitBtn.disabled = false;
+            }
+        });
+
+        function showStatus(text, type) {
+            statusMessage.textContent = text;
+            statusMessage.className = 'status-message ' + type;
+            statusMessage.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+    </script>
+</body>
+</html>
